@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Painting | Interior & Exterior Painting Services in Delhi</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --ink: #1f2421;
+            --muted: #5c635e;
+            --canvas: #f7f4ee;
+            --card: #ffffff;
+            --accent: #d96b27; /* Warm terracotta paint */
+            --accent-dark: #b65316;
+            --sage: #2b4c42;
+            --border: #e6e0d6;
+            --shadow: 0 14px 36px rgba(31, 36, 33, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: var(--canvas);
+            color: var(--ink);
+            line-height: 1.65;
+        }
+
+        h1, h2, h3, .logo {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 14px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--sage);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 1.35rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--ink);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.25s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.14);
+            border: 1.5px solid rgba(255, 255, 255, 0.75);
+            color: #fff;
+        }
+
+        .btn-ghost:hover {
+            background: #fff;
+            color: var(--ink);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 92vh;
+            padding: 120px 6% 70px;
+            background:
+                linear-gradient(110deg, rgba(20, 28, 25, 0.84) 0%, rgba(20, 28, 25, 0.52) 60%, rgba(20, 28, 25, 0.35) 100%),
+                url('https://images.unsplash.com/photo-1562259949-e8e7689d7828?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            color: #fff;
+        }
+
+        .hero-inner {
+            max-width: 720px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(217, 107, 39, 0.22);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 16px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.6rem);
+            line-height: 1.05;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            font-size: 1.08rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            max-width: 580px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        /* Sections */
+        section {
+            padding: 82px 6%;
+        }
+
+        .section-head {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 48px;
+        }
+
+        .section-head h2 {
+            font-size: clamp(2.1rem, 4vw, 3rem);
+            color: var(--sage);
+            margin-bottom: 8px;
+        }
+
+        .section-head p {
+            color: var(--muted);
+            font-size: 0.98rem;
+        }
+
+        /* Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+
+        .service-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 28px;
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(217, 107, 39, 0.12);
+            color: var(--accent);
+            display: grid;
+            place-items: center;
+            font-size: 1.35rem;
+            margin-bottom: 18px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: var(--sage);
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        /* Interactive Color Preview */
+        .palette-section {
+            background: var(--card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .palette-box {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 36px;
+            align-items: center;
+            background: var(--canvas);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+        }
+
+        .wall-preview {
+            border-radius: 18px;
+            min-height: 310px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            color: #fff;
+            background-color: var(--sage);
+            transition: background-color 0.35s ease;
+            box-shadow: inset 0 0 0 1px rgba(255,255,255,0.2);
+        }
+
+        .wall-frame {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 14px;
+            padding: 18px 22px;
+            max-width: 340px;
+        }
+
+        .swatches {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .swatch {
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .swatch.active, .swatch:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Process */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 22px;
+        }
+
+        .step {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 26px;
+        }
+
+        .step-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: var(--accent);
+            line-height: 1;
+            margin-bottom: 10px;
+        }
+
+        /* Contact & Quote */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 32px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 36px;
+            box-shadow: var(--shadow);
+        }
+
+        .info-row {
+            display: flex;
+            gap: 14px;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+
+        .info-row i {
+            color: var(--accent);
+            font-size: 1.15rem;
+            margin-top: 4px;
+        }
+
+        .info-row a {
+            color: var(--ink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .quote-form .field {
+            margin-bottom: 14px;
+        }
+
+        .quote-form label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .quote-form input, .quote-form select, .quote-form textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid #d7d0c5;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            outline: none;
+        }
+
+        .quote-form input:focus, .quote-form select:focus, .quote-form textarea:focus {
+            border-color: var(--accent);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--ink);
+            color: #fff;
+            text-align: center;
+            padding: 34px 20px;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 0.9rem;
+            margin-top: 6px;
+        }
+
+        /* Floating WhatsApp */
+        .wa-btn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #25d366;
+            color: #fff;
+            display: grid;
+            place-items: center;
+            font-size: 1.8rem;
+            text-decoration: none;
+            box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+            z-index: 1000;
+        }
+
+        @media (max-width: 900px) {
+            .palette-box, .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            .contact-wrap, .palette-box {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo"><i class="fa-solid fa-paint-roller"></i> Home Painting</a>
+        <nav>
+            <ul>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#colors">Color Preview</a></li>
+                <li><a href="#process">Process</a></li>
+                <li><a href="#quote">Free Quote</a></li>
+            </ul>
+        </nav>
+        <a href="tel:7367941705" class="btn"><i class="fa-solid fa-phone"></i> Call Now</a>
+    </header>
+
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="pill"><i class="fa-solid fa-location-dot"></i> Delhi NCR • Led by Firoz Khan</div>
+            <h1>Clean, Lasting Walls for Homes Across Delhi</h1>
+            <p>From fresh interior emulsions and waterproof exteriors to putty, texture finishes, and wood polish — Home Painting delivers neat workmanship with on-time completion.</p>
+            <div class="hero-actions">
+                <a href="#quote" class="btn"><i class="fa-solid fa-calculator"></i> Get Free Estimate</a>
+                <a href="https://wa.me/917367941705?text=Hi%20Home%20Painting%20(Firoz%20Khan)%2C%20I%20need%20a%20painting%20quote%20in%20Delhi." target="_blank" class="btn btn-ghost"><i class="fa-brands fa-whatsapp"></i> WhatsApp Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="section-head">
+            <h2>Painting & Finishing Services</h2>
+            <p>Tailored solutions for apartments, builder floors, independent houses, and offices.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon-box"><i class="fa-solid fa-couch"></i></div>
+                <h3>Interior Wall Painting</h3>
+                <p>Smooth washable emulsions, matte & satin finishes, accent walls, and dust-controlled prep.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon-box"><i class="fa-solid fa-building-shield"></i></div>
+                <h3>Exterior & Waterproofing</h3>
+                <p>Weather-shield coatings, crack filling, dampness treatment, and terrace protection.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon-box"><i class="fa-solid fa-layer-group"></i></div>
+                <h3>Putty & Designer Textures</h3>
+                <p>Leveling coats, POP touch-ups, metallic/stone textures, and modern feature walls.</p>
+            </div>
+            <div class="service-card">
+                <div class="icon-box"><i class="fa-solid fa-door-closed"></i></div>
+                <h3>Wood & Metal Polish</h3>
+                <p>PU, melamine, and enamel finishes for main doors, wardrobes, railings, and gates.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="palette-section" id="colors">
+        <div class="section-head">
+            <h2>Try a Wall Shade</h2>
+            <p>Click any shade below to preview the mood before scheduling a physical sample.</p>
+        </div>
+        <div class="palette-box">
+            <div class="wall-preview" id="wallPreview">
+                <span style="font-size: 0.85rem; letter-spacing: 1px; text-transform: uppercase; opacity: 0.9;">Live Shade Preview</span>
+                <div class="wall-frame">
+                    <h3 id="shadeName" style="font-size: 1.8rem; margin-bottom: 4px;">Forest Sage</h3>
+                    <p id="shadeNote" style="font-size: 0.9rem; opacity: 0.92;">Calm living-room tone paired with warm off-white trim.</p>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-size: 1.8rem; color: var(--sage);">Popular Delhi Home Palettes</h3>
+                <p style="color: var(--muted); font-size: 0.94rem; margin-top: 4px;">Demo swatches for client presentation.</p>
+                <div class="swatches">
+                    <button type="button" class="swatch active" data-color="#2b4c42" data-name="Forest Sage" data-note="Calm living-room tone paired with warm off-white trim.">
+                        <span class="dot" style="background:#2b4c42;"></span>
+                        <span><strong>Forest Sage</strong><br><small style="color:var(--muted)">Living Room</small></span>
+                    </button>
+                    <button type="button" class="swatch" data-color="#d96b27" data-name="Warm Terracotta" data-note="Rich feature-wall shade that adds warmth and depth.">
+                        <span class="dot" style="background:#d96b27;"></span>
+                        <span><strong>Terracotta</strong><br><small style="color:var(--muted)">Accent Wall</small></span>
+                    </button>
+                    <button type="button" class="swatch" data-color="#5b6d82" data-name="Slate Mist" data-note="Clean modern blue-grey ideal for bedrooms and studies.">
+                        <span class="dot" style="background:#5b6d82;"></span>
+                        <span><strong>Slate Mist</strong><br><small style="color:var(--muted)">Bedroom</small></span>
+                    </button>
+                    <button type="button" class="swatch" data-color="#8c6d46" data-name="Sandstone Taupe" data-note="Versatile neutral for hallways, dining areas, and rentals.">
+                        <span class="dot" style="background:#8c6d46;"></span>
+                        <span><strong>Sandstone</strong><br><small style="color:var(--muted)">Neutral</small></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="section-head">
+            <h2>How We Work</h2>
+            <p>Simple, transparent steps from inspection to final handover.</p>
+        </div>
+        <div class="steps">
+            <div class="step">
+                <div class="step-num">01</div>
+                <h3 style="font-size: 1.45rem; color: var(--sage); margin-bottom: 6px;">Site Visit & Quote</h3>
+                <p style="color: var(--muted); font-size: 0.92rem;">Measurement, dampness check, and clear material + labor estimate in Delhi.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">02</div>
+                <h3 style="font-size: 1.45rem; color: var(--sage); margin-bottom: 6px;">Surface Prep & Masking</h3>
+                <p style="color: var(--muted); font-size: 0.92rem;">Furniture covering, scraping, sanding, and putty work for an even base.</p>
+            </div>
+            <div class="step">
+                <div class="step-num">03</div>
+                <h3 style="font-size: 1.45rem; color: var(--sage); margin-bottom: 6px;">Coats & Cleanup</h3>
+                <p style="color: var(--muted); font-size: 0.92rem;">Precision roller/brush coats, touch-up inspection, and post-job cleanup.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="quote">
+        <div class="section-head">
+            <h2>Request a Free Quote</h2>
+            <p>Share your property details and connect directly with Firoz Khan.</p>
+        </div>
+        <div class="contact-wrap">
+            <div>
+                <h3 style="font-size: 2rem; color: var(--sage); margin-bottom: 14px;">Home Painting</h3>
+                <div class="info-row">
+                    <i class="fa-solid fa-user-tie"></i>
+                    <div><strong>Owner</strong><br><span style="color:var(--muted)">Firoz Khan</span></div>
+                </div>
+                <div class="info-row">
+                    <i class="fa-solid fa-phone"></i>
+                    <div><strong>Mobile / WhatsApp</strong><br><a href="tel:7367941705">+91 73679 41705</a></div>
+                </div>
+                <div class="info-row">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div><strong>Service Area</strong><br><span style="color:var(--muted)">Delhi (All major zones & NCR inquiries)</span></div>
+                </div>
+            </div>
+
+            <form class="quote-form" id="quoteForm">
+                <div class="field">
+                    <label for="clientName">Your Name</label>
+                    <input type="text" id="clientName" placeholder="e.g., Rohit Sharma" required>
+                </div>
+                <div class="field">
+                    <label for="clientPhone">Mobile Number</label>
+                    <input type="tel" id="clientPhone" placeholder="e.g., 98XXXXXXXX" required>
+                </div>
+                <div class="field">
+                    <label for="serviceType">Work Type</label>
+                    <select id="serviceType">
+                        <option value="Full Home Interior Painting">Full Home Interior Painting</option>
+                        <option value="Exterior & Waterproofing">Exterior & Waterproofing</option>
+                        <option value="Putty & Texture Finish">Putty & Texture Finish</option>
+                        <option value="Wood / Door Polish">Wood / Door Polish</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="locality">Area in Delhi & Notes</label>
+                    <textarea id="locality" rows="3" placeholder="e.g., Laxmi Nagar, 2BHK repainting needed..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; justify-content: center;">
+                    <i class="fa-brands fa-whatsapp"></i> Send Quote Request on WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <h3 style="font-size: 1.7rem;">Home Painting</h3>
+        <p>Owner: Firoz Khan • Delhi • Call/WhatsApp: +91 73679 41705</p>
+        <p style="font-size: 0.8rem; opacity: 0.65;">Demo preview layout for client presentation.</p>
+    </footer>
+
+    <a href="https://wa.me/917367941705?text=Hi%20Home%20Painting%2C%20I%20would%20like%20to%20book%20a%20site%20visit%20in%20Delhi." class="wa-btn" target="_blank" title="WhatsApp Home Painting">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // Shade preview switcher
+        const swatches = document.querySelectorAll('.swatch');
+        const wallPreview = document.getElementById('wallPreview');
+        const shadeName = document.getElementById('shadeName');
+        const shadeNote = document.getElementById('shadeNote');
+
+        swatches.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                swatches.forEach((s) => s.classList.remove('active'));
+                btn.classList.add('active');
+                wallPreview.style.backgroundColor = btn.dataset.color;
+                shadeName.textContent = btn.dataset.name;
+                shadeNote.textContent = btn.dataset.note;
+            });
+        });
+
+        // WhatsApp quote submission
+        document.getElementById('quoteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('clientName').value.trim();
+            const phone = document.getElementById('clientPhone').value.trim();
+            const service = document.getElementById('serviceType').value;
+            const locality = document.getElementById('locality').value.trim();
+
+            const text =
+                `Hi Home Painting (Firoz Khan), I need a quote.%0A` +
+                `*Name:* ${encodeURIComponent(name)}%0A` +
+                `*Phone:* ${encodeURIComponent(phone)}%0A` +
+                `*Service:* ${encodeURIComponent(service)}%0A` +
+                `*Delhi Area / Notes:* ${encodeURIComponent(locality || 'Not specified')}`;
+
+            window.open(`https://wa.me/917367941705?text=${text}`, '_blank');
+        });
+    </script>
+</body>
+</html>
